@@ -1,0 +1,71 @@
+{
+  "name": "monoboard",
+  "version": "0.1.0",
+  "description": "A local dashboard for running and observing pnpm monorepo packages.",
+  "main": "index.js",
+  "scripts": {
+    "dev:backend": "tsx watch server/index.ts",
+    "dev:ui": "pnpm --dir ui dev",
+    "init:monoboard": "tsx scripts/init.ts",
+    "preinstall": "node scripts/check-node-version.mjs",
+    "start": "tsx server/index.ts",
+    "build": "pnpm build:ui",
+    "test": "tsx --test server/*.test.ts scripts/*.test.ts",
+    "typecheck": "tsc --noEmit --ignoreDeprecations 6.0 && pnpm --dir ui exec tsc -b",
+    "lint:ui": "pnpm --dir ui exec eslint . -f json",
+    "build:ui": "pnpm --dir ui exec vite build"
+  },
+  "keywords": [
+    "monorepo",
+    "pnpm",
+    "dashboard",
+    "developer-tools",
+    "workspace"
+  ],
+  "author": "",
+  "license": "ISC",
+  "bin": {
+    "monoboard": "bin/monoboard.mjs"
+  },
+  "files": [
+    "bin",
+    "server",
+    "scripts",
+    "ui",
+    ".node-version",
+    "!server/**/*.test.ts",
+    "!scripts/**/*.test.ts",
+    "!ui/README.md",
+    "!ui/src/assets/react.svg",
+    "!ui/src/assets/vite.svg",
+    "README.md",
+    "LICENSE",
+    "package.json",
+    "pnpm-lock.yaml",
+    "tsconfig.json"
+  ],
+  "engines": {
+    "node": ">=22.12.0",
+    "pnpm": ">=9.0.0"
+  },
+  "packageManager": "pnpm@10.15.0",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "fast-glob": "^3.3.3",
+    "js-yaml": "^4.2.0",
+    "tsx": "^4.22.4",
+    "ws": "^8.21.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^25.9.3",
+    "@types/ws": "^8.18.1",
+    "typescript": "^6.0.3"
+  }
+}
