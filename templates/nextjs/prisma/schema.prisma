@@ -1,0 +1,59 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+  // Do NOT set `output` — @opennextjs/cloudflare patches the default client location.
+}
+
+datasource db {
+  // Cloudflare D1 is SQLite-compatible.
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// Application user. Created on first OAuth sign-in.
+model User {
+  id             String           @id @default(cuid())
+  name           String?
+  email          String           @unique
+  image          String?
+  emailVerified  DateTime?
+  accounts       Account[]
+  /// One-to-one: a user has at most one Stripe customer record.
+  /// null until the user completes their first checkout.
+  stripeCustomer StripeCustomer?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+}
+
+/// OAuth account link. One user can have multiple providers.
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+/// Stripe customer + subscription status for a user.
+/// Created by the checkout.session.completed webhook (NOT on sign-in).
+model StripeCustomer {
+  userId             String    @id
+  user               User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  stripeCustomerId   String    @unique
+  /// "free" | "pro"
+  subscriptionPlan   String?
+  /// "active" | "trialing" | "past_due" | "canceled" | "incomplete"
+  subscriptionStatus String?
+  currentPeriodEnd   DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+}
