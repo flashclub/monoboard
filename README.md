@@ -1,6 +1,6 @@
 # MonoBoard
 
-MonoBoard is a local dashboard for pnpm monorepos. It installs into an isolated `.monoboard/` folder inside your existing repository, scans workspaces, runs package scripts, and streams terminal output back to the browser.
+MonoBoard is a local dashboard for pnpm monorepos. It installs into an isolated `.monoboard/` folder inside your existing repository, scans workspaces, and gives each product its own development and deployment controls.
 
 ## Status
 
@@ -8,9 +8,11 @@ MonoBoard is in early MVP development. The current version supports:
 
 - pnpm workspace discovery from `pnpm-workspace.yaml`
 - package script execution from the browser
-- live stdout/stderr streaming over WebSocket
+- live workspace run status over WebSocket
 - one-click Cloudflare Workers deploys for buildable workspaces
 - an isolated `.monoboard/` install that keeps MonoBoard files separate from app code
+- portfolio views for SaaS, API, app, and shared-package workspaces
+- shared capability discovery for reusable research and public API packages
 
 ## Requirements
 
@@ -82,12 +84,49 @@ The local source command above mirrors the published-package flow.
 
 ## Development
 
-Install dependencies for this repository:
+This repository is itself a pnpm monorepo. Install all root and UI dependencies:
 
 ```bash
 pnpm install
-pnpm --dir ui install
 ```
+
+Create products in these locations:
+
+```text
+apps/<product>/       SaaS and other user-facing apps
+services/<product>/   independently deployable API products
+packages/<package>/   keyword research, public API, and other shared capabilities
+templates/nextjs/     reusable Next.js SaaS product template
+skills/<skill>/        repository-owned agent workflows and verified references
+```
+
+Every project has its own `package.json` and can be developed independently:
+
+```bash
+pnpm --filter <package-name> dev
+pnpm --filter <package-name> test
+pnpm --filter <package-name> build
+```
+
+## Creating a New SaaS App
+
+Scaffold a new SaaS product from the Next.js template:
+
+```bash
+pnpm new-saas my-saas
+```
+
+This copies `templates/nextjs/` into `apps/my-saas/`, replaces placeholders, and installs dependencies. The generated app includes Auth.js (GitHub + Google OAuth), Stripe billing (Free + Pro), Prisma on Cloudflare D1, and Workers deployment — fill in secrets and it's ready to develop.
+
+Options:
+
+```bash
+pnpm new-saas my-saas --no-install             # skip pnpm install
+pnpm new-saas my-saas --title "My SaaS"        # custom display title
+pnpm new-saas my-saas --db custom-d1-name      # custom D1 database name
+```
+
+See `templates/nextjs/README.md` for the full setup walkthrough.
 
 Run the backend against the current directory or a target repo:
 
@@ -99,7 +138,7 @@ MONOBOARD_TARGET_REPO=/path/to/your/monorepo pnpm dev:backend
 Run the UI (dev mode with hot reload, proxies `/api` and `/ws` to the backend on 1709):
 
 ```bash
-pnpm dev:ui
+pnpm dev:dashboard
 ```
 
 Production single-port mode (builds the UI, then serves everything on http://127.0.0.1:1709):
@@ -114,8 +153,8 @@ pnpm start
 ```bash
 pnpm test
 pnpm typecheck
-pnpm lint:ui
-pnpm build:ui
+pnpm lint:dashboard
+pnpm build:dashboard
 ```
 
 ## One-Click Deploy
@@ -153,7 +192,39 @@ Before deploying, log in to Cloudflare once on the same machine:
 pnpm dlx wrangler login
 ```
 
-The deploy log streams into the MonoBoard terminal panel.
+Deployment progress is reflected in the project status without exposing terminal output in the dashboard.
+
+## Project Metadata And Shared Capabilities
+
+Each workspace remains independently runnable and deployable through its own
+`package.json` scripts. Optional `monoboard` metadata makes a large portfolio
+easier to browse without introducing a separate project database:
+
+```json
+{
+  "name": "@acme/research",
+  "description": "Shared product research tools",
+  "scripts": {
+    "test": "vitest"
+  },
+  "monoboard": {
+    "category": "library",
+    "stage": "live",
+    "capabilities": [
+      {
+        "id": "keyword-research",
+        "label": "Keyword research",
+        "description": "Shared keyword discovery, cleanup, and scoring"
+      }
+    ]
+  }
+}
+```
+
+Supported stages are `planning`, `building`, `live`, and `paused`. Product
+workspaces can depend on the capability provider with a normal
+`workspace:*` dependency; MonoBoard then shows both the provider and its users
+in the Shared Capabilities view.
 
 ## Security
 
