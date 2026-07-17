@@ -1,0 +1,44 @@
+{
+  "name": "@@SAAS_NAME@@",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "dev:edge": "opennextjs-cloudflare preview",
+    "build": "opennextjs-cloudflare build",
+    "deploy": "opennextjs-cloudflare deploy",
+    "start": "next start",
+    "lint": "next lint",
+    "db:generate": "prisma generate",
+    "db:migrate:local": "wrangler d1 migrations apply @@D1_DB_NAME@@ --local",
+    "db:migrate:remote": "wrangler d1 migrations apply @@D1_DB_NAME@@ --remote",
+    "db:diff": "prisma migrate diff --from-empty --to-schema-datamodel ./prisma/schema.prisma --script --output migrations/0001_init.sql"
+  },
+  "dependencies": {
+    "@auth/prisma-adapter": "^2.7.0",
+    "@opennextjs/cloudflare": "^1.0.0",
+    "@prisma/adapter-d1": "^6.0.0",
+    "@prisma/client": "^6.0.0",
+    "next": "^15.1.0",
+    "next-auth": "5.0.0-beta.25",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "stripe": "^17.0.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "prisma": "^6.0.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.0",
+    "wrangler": "^3.90.0"
+  },
+  "monoboard": {
+    "category": "saas",
+    "stage": "planning"
+  }
+}

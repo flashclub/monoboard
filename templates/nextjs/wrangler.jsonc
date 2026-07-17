@@ -1,0 +1,22 @@
+{
+  // Next.js on Cloudflare Workers via @opennextjs/cloudflare
+  "name": "@@SAAS_SLUG@@",
+  "main": ".open-next/.worker-main/index.js",
+  "compatibility_date": "2025-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "@@D1_DB_NAME@@",
+      "database_id": "<replace-with-your-d1-database-id>"
+    }
+  ],
+  // Stripe webhook needs a raw body; the default size limit is fine.
+  "observability": {
+    "enabled": true
+  }
+}
