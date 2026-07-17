@@ -2,18 +2,18 @@
   "name": "monoboard",
   "version": "0.1.0",
   "description": "A local dashboard for running and observing pnpm monorepo packages.",
-  "main": "index.js",
   "scripts": {
     "dev:backend": "tsx watch server/index.ts",
-    "dev:ui": "pnpm --dir ui dev",
+    "dev:dashboard": "pnpm --dir apps/dashboard dev",
     "init:monoboard": "tsx scripts/init.ts",
+    "new-saas": "tsx scripts/new-saas.ts",
     "preinstall": "node scripts/check-node-version.mjs",
     "start": "tsx server/index.ts",
-    "build": "pnpm build:ui",
+    "build": "pnpm build:dashboard",
     "test": "tsx --test server/*.test.ts scripts/*.test.ts",
-    "typecheck": "tsc --noEmit --ignoreDeprecations 6.0 && pnpm --dir ui exec tsc -b",
-    "lint:ui": "pnpm --dir ui exec eslint . -f json",
-    "build:ui": "pnpm --dir ui exec vite build"
+    "typecheck": "tsc --noEmit --ignoreDeprecations 6.0 && pnpm --dir apps/dashboard exec tsc -b",
+    "lint:dashboard": "pnpm --dir apps/dashboard exec eslint . -f json",
+    "build:dashboard": "pnpm --dir apps/dashboard exec vite build"
   },
   "keywords": [
     "monorepo",
@@ -22,7 +22,6 @@
     "developer-tools",
     "workspace"
   ],
-  "author": "",
   "license": "ISC",
   "bin": {
     "monoboard": "bin/monoboard.mjs"
@@ -31,13 +30,13 @@
     "bin",
     "server",
     "scripts",
-    "ui",
+    "apps/dashboard",
+    "!apps/dashboard/dist",
+    "!apps/dashboard/node_modules",
+    "!apps/README.md",
     ".node-version",
     "!server/**/*.test.ts",
     "!scripts/**/*.test.ts",
-    "!ui/README.md",
-    "!ui/src/assets/react.svg",
-    "!ui/src/assets/vite.svg",
     "README.md",
     "LICENSE",
     "package.json",
