@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create SEO Project"
+  short_description: "从关键词和 MonoBoard 模板生成 SEO 友好 SaaS"
+  default_prompt: "Use $create-seo-project to generate an SEO-friendly SaaS project for the keyword \"AI image compressor\"."

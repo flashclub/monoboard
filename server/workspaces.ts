@@ -6,14 +6,28 @@ import fg from 'fast-glob';
 export interface Workspace {
   name: string;
   version?: string;
+  description?: string;
   path: string;
   relativePath: string;
   scripts: Record<string, string>;
+  dependencies?: string[];
   deploy?: DeployTarget;
   /** Declared in package.json via `monoboard.category`. Overrides auto-inference. */
   category?: string;
   /** Declared in package.json via `monoboard.stack`. Overrides auto-inference. */
   stack?: string;
+  /** Product lifecycle stage shown in the portfolio dashboard. */
+  stage?: ProjectStage;
+  /** Shared abilities this workspace provides to other products. */
+  capabilities?: WorkspaceCapability[];
+}
+
+export type ProjectStage = 'planning' | 'building' | 'live' | 'paused';
+
+export interface WorkspaceCapability {
+  id: string;
+  label: string;
+  description?: string;
 }
 
 export interface DeployTarget {
@@ -63,8 +77,12 @@ export async function getWorkspaces(targetRepo: string): Promise<Workspace[]> {
       const pkg = JSON.parse(content) as {
         name?: string;
         version?: string;
+        description?: string;
         scripts?: Record<string, string>;
+        dependencies?: Record<string, string>;
+        devDependencies?: Record<string, string>;
         monoboard?: {
+          hidden?: boolean;
           deploy?: {
             provider?: 'cloudflare-workers';
             projectName?: string;
@@ -72,8 +90,14 @@ export async function getWorkspaces(targetRepo: string): Promise<Workspace[]> {
           };
           category?: string;
           stack?: string;
+          description?: string;
+          stage?: ProjectStage;
+          capabilities?: Array<string | WorkspaceCapability>;
         };
       };
+      if (pkg.monoboard?.hidden) {
+        return null;
+      }
       const dirPath = path.dirname(entry);
       const relativePath = path.relative(targetRepo, dirPath);
       const name = pkg.name || path.basename(dirPath);
@@ -81,17 +105,38 @@ export async function getWorkspaces(targetRepo: string): Promise<Workspace[]> {
       return {
         name,
         version: pkg.version,
+        description: pkg.monoboard?.description || pkg.description,
         path: dirPath,
         relativePath,
         scripts: pkg.scripts || {},
+        dependencies: Object.keys({ ...(pkg.dependencies || {}), ...(pkg.devDependencies || {}) }),
         deploy: resolveDeployTarget(name, relativePath, pkg),
         category: pkg.monoboard?.category,
         stack: pkg.monoboard?.stack,
+        stage: pkg.monoboard?.stage,
+        capabilities: normalizeCapabilities(pkg.monoboard?.capabilities),
       };
     })
   );
 
-  return workspaces.sort((a, b) => a.relativePath.localeCompare(b.relativePath));
+  return workspaces
+    .filter((workspace): workspace is NonNullable<typeof workspace> => workspace !== null)
+    .sort((a, b) => a.relativePath.localeCompare(b.relativePath));
+}
+
+function normalizeCapabilities(
+  capabilities: Array<string | WorkspaceCapability> | undefined,
+): WorkspaceCapability[] {
+  return (capabilities || []).flatMap((capability) => {
+    if (typeof capability === 'string') {
+      const id = capability.trim();
+      return id ? [{ id, label: id }] : [];
+    }
+
+    const id = capability.id?.trim();
+    const label = capability.label?.trim();
+    return id && label ? [{ id, label, description: capability.description?.trim() || undefined }] : [];
+  });
 }
 
 function isNodeError(error: unknown): error is NodeJS.ErrnoException {

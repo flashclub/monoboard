@@ -1,0 +1,528 @@
+{
+  "metadata": {
+    "title": "Unified API — X 与 Reddit 统一数据 API",
+    "description": "一个 API Key 统一访问 X 与 Reddit 公开数据。标准化的 JSON 响应，按量计费。"
+  },
+  "header": {
+    "brand": "Unified API",
+    "brandAriaLabel": "Unified API 首页",
+    "docs": "文档",
+    "pricing": "定价",
+    "dashboard": "控制台",
+    "login": "登录",
+    "languageLabel": "语言"
+  },
+  "footer": {
+    "brand": "Unified API",
+    "tagline": "一个 API Key 统一访问 X 与 Reddit 公开数据。标准化的 JSON 响应，按量计费。",
+    "status": "系统运行正常",
+    "copyright": "© {year} Unified API",
+    "columns": {
+      "product": {
+        "title": "产品",
+        "overview": "产品概览",
+        "docs": "API 文档",
+        "pricing": "定价",
+        "dashboard": "控制台"
+      },
+      "sources": {
+        "title": "数据源",
+        "x": "X / Twitter",
+        "reddit": "Reddit"
+      },
+      "resources": {
+        "title": "资源",
+        "auth": "鉴权",
+        "errors": "错误码"
+      }
+    }
+  },
+  "landing": {
+    "hero": {
+      "badge": "Unified API · 首个版本接入 X + Reddit",
+      "title": "一套 API，统一访问 X 与 Reddit 公开数据",
+      "subtitle": "标准化 JSON、单一 API Key、按返回条数计费。免去各平台单独的 OAuth 与限流困扰 — 几分钟即可将社交数据接入你的产品。",
+      "ctaPrimary": "开始使用",
+      "ctaSecondary": "查看定价",
+      "priceHint": "X $0.12 / 千条 · Reddit 帖子 $0.36 / 千条 · 注册赠送 60,000 credits"
+    },
+    "dataSources": {
+      "title": "首版接入的两个数据源",
+      "subtitle": "统一的鉴权、统一的错误码、统一的分页协议。",
+      "endpointsLabel": "3 个 endpoint",
+      "xTitle": "X (Twitter)",
+      "xItems": [
+        "推文搜索（高级搜索运算符 + cursor 分页）",
+        "用户公开主页",
+        "单条推文及互动指标"
+      ],
+      "redditTitle": "Reddit",
+      "redditItems": [
+        "Subreddit 或全站帖子搜索",
+        "Subreddit 帖子列表",
+        "帖子评论（树状结构扁平化）"
+      ]
+    },
+    "valueProps": {
+      "title": "为什么选择 Unified API",
+      "title1": "统一鉴权",
+      "desc1": "一个 Bearer token 即可调用所有 endpoint — 无需为每个平台单独申请 OAuth 凭证。",
+      "title2": "标准化响应",
+      "desc2": "字段名、错误码和分页协议完全一致 — 切换数据源无需重写解析逻辑。",
+      "title3": "按量计费",
+      "desc3": "按实际使用量付费，自动在套餐额度内扣减；超额部分透明展示，绝不悄悄扣费。"
+    },
+    "bottomCta": {
+      "title": "几分钟接入社交数据",
+      "subtitle": "注册即可获取 API Key，从 Free 套餐开始。",
+      "ctaPrimary": "免费注册",
+      "ctaSecondary": "查看定价"
+    },
+    "demo": {
+      "windowLabel": "api.unified.api · 试用",
+      "sourceX": "X",
+      "sourceReddit": "Reddit",
+      "placeholderX": "例如：I wish there was app lang:en",
+      "placeholderReddit": "例如：side project ideas",
+      "tryButton": "试一下",
+      "loadingButton": "请求中",
+      "resultsHeader": "示例响应 · {source} · {count} 条",
+      "emptyTitle": "选择一个数据源并点击\"试一下\"，查看示例响应",
+      "emptySubtitle": "无需注册"
+    }
+  },
+  "pricing": {
+    "header": {
+      "badge": "充值 + 月费订阅 · 按返回条数计费，对标同类竞品",
+      "title": "按量计费",
+      "subtitle": "按返回条数计费，与主流竞品的报价口径一致。充值 credits 永不过期，或选择月费订阅；当月额度用完后，付费档位自动按量计费，服务永不中断。X 低至 $0.12 / 千条 · Reddit 帖子和评论均为 $0.36 / 千条。",
+      "ctaButton": "前往付款 →",
+      "formulaLabel1": "基础换算",
+      "formulaValue1": "$1 = 100,000 credits",
+      "formulaLabel2": "X · 1 条",
+      "formulaValue2": "12 credits",
+      "formulaLabel3": "X · 1,000 条",
+      "formulaValue3": "12,000 credits = $0.12",
+      "bonusNote": "充值金额越大赠送 credits 越多，最终到账数量以付款页卡片为准。"
+    },
+    "rates": {
+      "title": "按量计费单价",
+      "subtitle": "按返回条数计费，而非按请求次数。先查看每条结果消耗的 credits，再按你所购档位换算成金额。",
+      "perKLabel": "/ 千条",
+      "marketRef": "市场参考：同类 X 数据约 $0.18–0.20 / 千条 · 第三方 Reddit 抓取约 $0.70–3.40 / 千条。",
+      "cards": [
+        {
+          "source": "X",
+          "label": "X 推文 / 用户",
+          "pricePerK": "$0.12 / 千条",
+          "creditsPerItem": "12 credits / 条",
+          "note": "搜索、主页、单条推文同价"
+        },
+        {
+          "source": "Reddit",
+          "label": "Reddit 帖子",
+          "pricePerK": "$0.36 / 千条",
+          "creditsPerItem": "36 credits / 条",
+          "note": "Subreddit 列表与搜索同价"
+        },
+        {
+          "source": "Reddit",
+          "label": "Reddit 评论",
+          "pricePerK": "$0.36 / 千条",
+          "creditsPerItem": "36 credits / 条",
+          "note": "评论与帖子同价"
+        }
+      ]
+    },
+    "costsTable": {
+      "title": "credits 如何计费",
+      "subtitle": "每返回一条结果消耗固定 credits，credits 按 $1 = 100,000 credits 换算。",
+      "headers": [
+        "服务",
+        "Credits",
+        "计费单位"
+      ],
+      "rows": [
+        {
+          "service": "X 推文搜索",
+          "credits": "12",
+          "unit": "每条推文",
+          "source": "X"
+        },
+        {
+          "service": "X 用户资料",
+          "credits": "12",
+          "unit": "每个用户资料",
+          "source": "X"
+        },
+        {
+          "service": "X 单条推文",
+          "credits": "12",
+          "unit": "每条推文",
+          "source": "X"
+        },
+        {
+          "service": "Reddit 帖子搜索",
+          "credits": "36",
+          "unit": "每条帖子",
+          "source": "Reddit"
+        },
+        {
+          "service": "Reddit subreddit 帖子",
+          "credits": "36",
+          "unit": "每条帖子",
+          "source": "Reddit"
+        },
+        {
+          "service": "Reddit 评论",
+          "credits": "36",
+          "unit": "每条评论",
+          "source": "Reddit"
+        }
+      ]
+    },
+    "example": {
+      "title": "实际计费示例",
+      "intro": "按 API 返回的数据条数计费，而非按请求次数。",
+      "examples": [
+        "如果 X 搜索返回 4 条推文，扣除 48 credits（4 × 12）。",
+        "如果 X 搜索返回 2 条推文，扣除 24 credits（2 × 12）。",
+        "如果 X 搜索返回 0 或 1 条推文，扣除 12 credits。",
+        "如果一次 Reddit 搜索返回 200 条帖子，扣除 7,200 credits（200 × 36）。",
+        "如果一次 Reddit 评论调用返回 1,000 条评论，扣除 36,000 credits（1,000 × 36）。"
+      ],
+      "rateNote": "1 USD = 100,000 Credits"
+    },
+    "faqTitle": "常见问题",
+    "faq": [
+      {
+        "q": "是按请求次数还是按返回条数计费？",
+        "a": "按返回条数计费。例如一次 X 搜索返回 20 条结果，消耗 20 × 12 = 240 credits，即 $0.0024 — 而不是按\"1 次请求\"统一收费。"
+      },
+      {
+        "q": "价格对比竞品如何？",
+        "a": "X 数据 $0.12 / 千条，低于同类服务的 $0.18–0.20 / 千条；Reddit $0.36 / 千条，低于多数第三方抓取的 $0.70–3.40 / 千条。"
+      },
+      {
+        "q": "购买的充值 credits 会过期吗？",
+        "a": "充值 credits 永不过期，始终可用；订阅包含的月度额度当月有效，次月重新发放。"
+      },
+      {
+        "q": "为什么 Reddit 比 X 贵？",
+        "a": "两者的底层采集成本不同：X 数据来源较多，第三方抓取约 $0.05–0.20 / 千条；Reddit 数据较稀缺，抓取约 $0.70–3.40 / 千条，约为 X 的 5–10 倍。"
+      }
+    ],
+    "cta": {
+      "title": "准备好了？前往付款页选择套餐",
+      "subtitle": "充值（$10 起，永不过期）与月费订阅 — 所有档位和赠送明细详见付款页。",
+      "button": "前往付款 →"
+    }
+  },
+  "payment": {
+    "header": {
+      "badge": "充值 + 月费订阅 · 按返回条数计费",
+      "title": "选择你的套餐",
+      "subtitle": "充值 credits 永不过期，或选择月费订阅（每月额度）。所有价格均按返回条数换算，而非按请求次数。",
+      "formulaLabel1": "基础换算",
+      "formulaValue1": "$1 = 100,000 credits",
+      "formulaLabel2": "X · 1 条",
+      "formulaValue2": "12 credits",
+      "formulaLabel3": "X · 1,000 条",
+      "formulaValue3": "12,000 credits = $0.12",
+      "bonusNote": "充值金额越大赠送 credits 越多，最终到账数量以卡片为准。单价详情及 FAQ 请见 ",
+      "bonusNoteLink": "定价页"
+    },
+    "buy": {
+      "title": "购买",
+      "subtitle": "充值 credits 随时可用、永不过期；或选择月费订阅。基础单价统一为 $10 / 1M credits — 多买多赠。",
+      "cardLabels": {
+        "amount": "数量",
+        "bonus": "赠送",
+        "total": "合计"
+      },
+      "purchase": "购买"
+    }
+  },
+  "docs": {
+    "title": "API 文档",
+    "subtitle": "Unified API v1 · 首版覆盖 X 与 Reddit。所有 endpoint 共享同一套鉴权与错误协议。",
+    "nav": {
+      "auth": "鉴权",
+      "x": "X",
+      "reddit": "Reddit",
+      "errors": "错误码"
+    },
+    "sections": {
+      "auth": {
+        "title": "鉴权",
+        "desc": "每个请求都必须在 header 中携带 API Key：",
+        "sampleLabel": "示例请求：",
+        "consoleHint": "在控制台中生成你自己的 Key · ",
+        "consoleLink": "前往控制台"
+      },
+      "x": {
+        "title": "X endpoints",
+        "subtitle": "公开推文搜索、用户主页、单条推文。",
+        "sampleLabel": "示例响应"
+      },
+      "reddit": {
+        "title": "Reddit endpoints",
+        "subtitle": "Subreddit / 全站搜索、帖子列表、评论。",
+        "sampleLabel": "示例响应"
+      },
+      "errors": {
+        "title": "错误码",
+        "desc": "统一错误响应格式："
+      }
+    },
+    "endpointsTable": {
+      "headers": [
+        "方法",
+        "路径",
+        "描述",
+        "参数"
+      ]
+    },
+    "errorsTable": {
+      "headers": [
+        "状态码",
+        "code",
+        "描述"
+      ]
+    },
+    "endpoints": {
+      "x": [
+        {
+          "method": "POST",
+          "path": "/v1/x/search",
+          "description": "使用高级搜索运算符和 cursor 分页搜索 X 公开推文。",
+          "params": "query（必填）、searchType、cursor"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/x/users/:id",
+          "description": "按用户 ID 获取公开主页（昵称、粉丝数、简介）。",
+          "params": "id（path，必填）"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/x/tweets/:id",
+          "description": "按推文 ID 获取单条推文及其互动指标。",
+          "params": "id（path，必填）"
+        }
+      ],
+      "reddit": [
+        {
+          "method": "GET",
+          "path": "/v1/reddit/search",
+          "description": "在某个 subreddit 或全站范围内搜索帖子。",
+          "params": "q（必填）、subreddit、sort、limit"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/reddit/subreddits/:name/posts",
+          "description": "列出某个 subreddit 的帖子，支持排序和时间范围。",
+          "params": "name（path，必填）、sort、time、limit"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/reddit/posts/:id/comments",
+          "description": "获取某条帖子的评论列表（树状结构扁平化）。",
+          "params": "id（path，必填）、limit"
+        }
+      ]
+    },
+    "errors": [
+      {
+        "status": 400,
+        "code": "invalid_params",
+        "description": "请求参数缺失或格式错误。"
+      },
+      {
+        "status": 401,
+        "code": "unauthorized",
+        "description": "未提供 API Key，或 Key 无效。"
+      },
+      {
+        "status": 404,
+        "code": "not_found",
+        "description": "请求的资源（用户、推文、帖子）不存在。"
+      },
+      {
+        "status": 429,
+        "code": "rate_limited",
+        "description": "超出套餐限流或额度，请稍后重试或升级套餐。"
+      }
+    ]
+  },
+  "dashboard": {
+    "welcome": {
+      "greeting": "欢迎回来",
+      "subtitle": "{email} · 当前套餐 {plan}",
+      "planChip": "Pro"
+    },
+    "apiKeys": {
+      "title": "API Keys",
+      "subtitle": "用于访问所有 endpoint 的 Bearer token。",
+      "action": "创建新 Key",
+      "columns": [
+        "名称",
+        "Key",
+        "创建时间",
+        "操作"
+      ],
+      "rotate": "轮换",
+      "createPrompt": "为这个 Key 命名",
+      "createdTitle": "API Key 已创建",
+      "createdWarning": "请立即复制此 Key —— 它不会再次显示。",
+      "copy": "复制",
+      "copied": "已复制",
+      "close": "关闭",
+      "empty": "还没有 API Key。创建一个开始使用。",
+      "revokeConfirm": "吊销此 API Key？此操作不可撤销。"
+    },
+    "usage": {
+      "title": "用量",
+      "subtitle": "本月已使用的 credits。超额部分按单价自动按量计费，例如 X $0.12 / 千条。",
+      "action": "升级 / 充值",
+      "progressLabel": "已用额度",
+      "stats": [
+        {
+          "label": "本月已用 credits",
+          "value": "1,500,000"
+        },
+        {
+          "label": "套餐内含 credits",
+          "value": "3,600,000"
+        },
+        {
+          "label": "剩余 credits",
+          "value": "2,100,000"
+        }
+      ],
+      "usedThisMonth": "本月已用 credits",
+      "includedInPlan": "套餐内含 credits",
+      "remaining": "剩余 credits"
+    },
+    "logs": {
+      "title": "最近调用",
+      "subtitle": "最近 5 次请求的 endpoint、状态码和延迟。",
+      "action": "查看全部日志",
+      "columns": [
+        "时间",
+        "Endpoint",
+        "状态",
+        "延迟"
+      ],
+      "latencyUnit": "ms",
+      "empty": "还没有 API 调用记录。"
+    },
+    "nav": {
+      "brand": "Unified API",
+      "dashboard": "控制台",
+      "docs": "文档",
+      "pricing": "定价",
+      "planChip": "Pro · 演示"
+    }
+  },
+  "billing": {
+    "title": "账单",
+    "currentPlanLabel": "当前套餐：",
+    "backToDashboard": "返回控制台",
+    "freeCard": {
+      "currentOnPlan": "你正在使用此套餐。",
+      "currentIsPro": "你的当前套餐是 Pro。"
+    },
+    "proCard": {
+      "manageStripe": "你正在使用 Pro。请在 Stripe 后台管理你的订阅。"
+    },
+    "manageStripe": "请在 Stripe 后台管理你的订阅。"
+  },
+  "login": {
+    "title": "登录 Unified API",
+    "subtitle": "选择一个登录方式继续。",
+    "github": "使用 GitHub 登录",
+    "google": "使用 Google 登录"
+  },
+  "plans": {
+    "free": {
+      "name": "Free",
+      "priceLabel": "$0",
+      "priceUnit": "/月",
+      "blurb": "试用和低流量演示 — 无需信用卡。",
+      "includedCredits": "60,000 credits",
+      "overagePerMillionCredits": "—",
+      "concurrency": "1 个并发请求",
+      "sla": "无 SLA",
+      "overagePolicy": "额度用完后暂停服务",
+      "features": [
+        "每月 60,000 credits（约 5K 条 X 结果或 1.6K 条 Reddit 帖子）",
+        "1 个并发请求",
+        "社区支持",
+        "额度用完后暂停服务 — 不产生费用"
+      ],
+      "highlighted": false,
+      "cta": "免费开始"
+    },
+    "pro": {
+      "name": "Pro",
+      "priceLabel": "$29",
+      "priceUnit": "/月",
+      "blurb": "面向中小型团队的主推档位，超额自动按量计费。",
+      "includedCredits": "3,600,000 credits",
+      "overagePerMillionCredits": "$10",
+      "concurrency": "5 个并发请求",
+      "sla": "99% SLA",
+      "overagePolicy": "超额自动按量计费",
+      "features": [
+        "每月 3.6M credits（约 300K 条 X 结果）",
+        "超额用量：X $0.12 / 千条 · Reddit $0.36 / 千条",
+        "5 个并发请求",
+        "99% SLA · 优先队列",
+        "邮件支持"
+      ],
+      "highlighted": true,
+      "cta": "选择 Pro"
+    },
+    "scale": {
+      "name": "Scale",
+      "priceLabel": "$99",
+      "priceUnit": "/月",
+      "blurb": "高调用量场景，超额单价更低。",
+      "includedCredits": "18,000,000 credits",
+      "overagePerMillionCredits": "$8",
+      "concurrency": "25 个并发请求",
+      "sla": "99.9% SLA",
+      "overagePolicy": "超额自动按量计费",
+      "features": [
+        "每月 18M credits（约 1.5M 条 X 结果）",
+        "超额用量：X $0.096 / 千条 · Reddit $0.288 / 千条",
+        "25 个并发请求",
+        "99.9% SLA · 专属容量",
+        "基于工单的 SLA 支持"
+      ],
+      "highlighted": false,
+      "cta": "选择 Scale"
+    }
+  },
+  "demo": {
+    "userEmail": "demo@unified.api",
+    "usageLabels": {
+      "usedThisMonth": "本月已用 credits",
+      "includedInPlan": "套餐内含 credits",
+      "remaining": "剩余 credits"
+    },
+    "relativeTime": {
+      "hours": {
+        "2": "2 小时前",
+        "5": "5 小时前",
+        "8": "8 小时前",
+        "14": "14 小时前"
+      },
+      "days": {
+        "1": "1 天前",
+        "2": "2 天前"
+      }
+    }
+  }
+}

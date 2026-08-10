@@ -23,7 +23,7 @@ const APP_ENTRIES = [
   'server',
   'scripts',
   'bin',
-  'ui',
+  'apps/dashboard',
   'README.md',
   'LICENSE',
 ] as const;
@@ -58,13 +58,14 @@ export async function installMonoBoard(
       continue;
     }
 
+    await fs.mkdir(path.dirname(destinationPath), { recursive: true });
     await fs.cp(sourcePath, destinationPath, {
       recursive: true,
       filter: (item) => !shouldIgnore(item),
     });
   }
 
-  await fs.writeFile(path.join(appRoot, 'pnpm-workspace.yaml'), 'packages:\n  - ui\n');
+  await fs.writeFile(path.join(appRoot, 'pnpm-workspace.yaml'), 'packages:\n  - apps/dashboard\n');
   // npm does not publish project .npmrc files. Recreate the pnpm policy in the
   // isolated installation so esbuild can install its platform binary.
   await fs.writeFile(path.join(appRoot, '.npmrc'), 'onlyBuiltDependencies[]=esbuild\nengine-strict=true\n');
@@ -105,19 +106,15 @@ BACKEND_PORT="\${PORT:-1709}"
 
 cd "$APP_ROOT"
 
-if [ ! -d "$APP_ROOT/node_modules" ]; then
+if [ ! -d "$APP_ROOT/node_modules" ] || [ ! -d "$APP_ROOT/apps/dashboard/node_modules" ]; then
   pnpm install
 fi
 
-if [ ! -d "$APP_ROOT/ui/node_modules" ]; then
-  pnpm --dir ui install
-fi
-
-# Build the UI once if the build output is missing (single-port production mode
+# Build the dashboard once if the build output is missing (single-port production mode
 # serves these files from the backend on the same port).
-if [ ! -f "$APP_ROOT/ui/dist/index.html" ]; then
-  echo "🔨 Building MonoBoard UI..."
-  pnpm build:ui
+if [ ! -f "$APP_ROOT/apps/dashboard/dist/index.html" ]; then
+  echo "🔨 Building MonoBoard dashboard..."
+  pnpm build:dashboard
 fi
 
 # Single process: the backend serves the API + WebSocket + built UI on one port.
@@ -137,7 +134,6 @@ async function assertPnpmWorkspace(targetRepo: string): Promise<void> {
 
 async function installDependencies(appRoot: string): Promise<void> {
   await run('pnpm', ['install'], appRoot);
-  await run('pnpm', ['--dir', 'ui', 'install'], appRoot);
 }
 
 function run(command: string, args: string[], cwd: string): Promise<void> {

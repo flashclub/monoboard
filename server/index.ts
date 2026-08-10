@@ -27,11 +27,11 @@ try {
   // Fall back to the default above if package.json can't be read.
 }
 
-// Locate the built UI (../ui/dist relative to this server file). In dev mode
+// Locate the built dashboard (../apps/dashboard/dist relative to this server file). In dev mode
 // (vite dev server) this directory may be absent; we only serve it in prod.
-const uiDistDir = path.resolve(__dirname, '../ui/dist');
-const uiIndexHtml = path.join(uiDistDir, 'index.html');
-const hasBuiltUi = existsSync(uiIndexHtml) && statSync(uiIndexHtml).isFile();
+const dashboardDistDir = path.resolve(__dirname, '../apps/dashboard/dist');
+const dashboardIndexHtml = path.join(dashboardDistDir, 'index.html');
+const hasBuiltDashboard = existsSync(dashboardIndexHtml) && statSync(dashboardIndexHtml).isFile();
 
 app.use(express.json());
 
@@ -220,10 +220,10 @@ app.get('/api/cloudflare/status', async (req, res) => {
 // Serve the built UI from the same origin (single-port production mode).
 // Mounted after /api routes so they always take precedence. Falls through to
 // index.html for unknown non-API paths (SPA routing).
-if (hasBuiltUi) {
-  app.use(express.static(uiDistDir));
+if (hasBuiltDashboard) {
+  app.use(express.static(dashboardDistDir));
   app.get(/^\/(?!api\/).*/, (req, res) => {
-    res.sendFile(uiIndexHtml);
+    res.sendFile(dashboardIndexHtml);
   });
 }
 
@@ -253,9 +253,9 @@ const host = process.env.MONOBOARD_HOST || '127.0.0.1';
 server.listen(port, host, () => {
   console.log(`🚀 MonoBoard is running on http://${host}:${port}`);
   console.log(`📂 Target Monorepo: ${TARGET_REPO}`);
-  if (hasBuiltUi) {
-    console.log(`🖥️  UI served from build (single port)`);
+  if (hasBuiltDashboard) {
+    console.log(`🖥️  Dashboard served from build (single port)`);
   } else {
-    console.log(`🖥️  UI build not found — run \`pnpm build:ui\`, or use dev mode (pnpm dev:ui)`);
+    console.log(`🖥️  Dashboard build not found — run \`pnpm build:dashboard\`, or use dev mode (pnpm dev:dashboard)`);
   }
 });

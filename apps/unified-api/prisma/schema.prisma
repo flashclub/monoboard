@@ -1,0 +1,80 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+  // Do NOT set `output` — @opennextjs/cloudflare patches the default client location.
+}
+
+datasource db {
+  // Cloudflare D1 is SQLite-compatible.
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// Application user. Created on first OAuth sign-in (upsert in auth.ts jwt
+/// callback). Consolidates plan + monthly usage into a single row so we don't
+/// need separate StripeCustomer / UsageQuota tables.
+model User {
+  id           String        @id @default(cuid())
+  name         String?
+  email        String        @unique
+  image        String?
+  /// "free" | "pro" | "scale". Updated by the Stripe webhook.
+  plan         String        @default("free")
+  /// Credits consumed in the current billing period. Reset to 0 when `period`
+  /// rolls over to a new month.
+  creditsUsed  Int           @default(0)
+  /// Current billing period "YYYY-MM". On mismatch with the current month,
+  /// creditsUsed is zeroed (lazy reset in checkQuota/chargeCredits).
+  period       String        @default("")
+  apiKeys      ApiKey[]
+  usageRecords UsageRecord[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+/// API key issued by a user for authenticating /v1/* requests.
+/// A user may hold multiple keys (e.g. production / staging). Only the hashed
+/// form is stored; `prefix` + `last4` let the dashboard show a masked hint.
+/// `revokedAt` soft-deletes a key.
+model ApiKey {
+  id            String        @id @default(cuid())
+  userId        String
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name          String
+  /// SHA-256 hex of the full key. Never store the raw key.
+  hash          String        @unique
+  /// First 8 chars of the public prefix, e.g. "ua_live_" — safe to display.
+  prefix        String
+  /// Last 4 chars shown as the suffix hint, e.g. "wxyz".
+  last4         String
+  /// Incrementing request counter, updated on each authenticated call.
+  totalRequests Int           @default(0)
+  revokedAt     DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  usageRecords  UsageRecord[]
+
+  @@index([userId])
+}
+
+/// Immutable per-request log row, written for billing/audit and shown in the
+/// dashboard. Kept narrow; long-term retention handled outside D1.
+model UsageRecord {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  apiKeyId   String?
+  apiKey     ApiKey?  @relation(fields: [apiKeyId], references: [id])
+  /// Full endpoint path, e.g. "POST /v1/x/search".
+  endpoint   String
+  /// "x" | "reddit" — denormalized for per-source analytics.
+  source     String
+  statusCode Int
+  latencyMs  Int
+  /// Credits consumed by this call.
+  credits    Int      @default(1)
+  createdAt  DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([apiKeyId])
+}

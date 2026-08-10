@@ -1,0 +1,528 @@
+{
+  "metadata": {
+    "title": "Unified API — XとRedditの統合データAPI",
+    "description": "ひとつのAPI Keyで、XとRedditの公開データに統合アクセス。標準化されたJSONレスポンス、従量課金。"
+  },
+  "header": {
+    "brand": "Unified API",
+    "brandAriaLabel": "Unified API ホーム",
+    "docs": "ドキュメント",
+    "pricing": "料金",
+    "dashboard": "ダッシュボード",
+    "login": "サインイン",
+    "languageLabel": "言語"
+  },
+  "footer": {
+    "brand": "Unified API",
+    "tagline": "ひとつのAPI Keyで、XとRedditの公開データに統合アクセス。標準化されたJSONレスポンス、従量課金。",
+    "status": "全システム正常稼働中",
+    "copyright": "© {year} Unified API",
+    "columns": {
+      "product": {
+        "title": "プロダクト",
+        "overview": "概要",
+        "docs": "APIドキュメント",
+        "pricing": "料金",
+        "dashboard": "ダッシュボード"
+      },
+      "sources": {
+        "title": "データソース",
+        "x": "X / Twitter",
+        "reddit": "Reddit"
+      },
+      "resources": {
+        "title": "リソース",
+        "auth": "認証",
+        "errors": "エラーコード"
+      }
+    }
+  },
+  "landing": {
+    "hero": {
+      "badge": "Unified API · 初回リリースはX + Redditを統合",
+      "title": "ひとつのAPIで、XとRedditの公開データに統合アクセス",
+      "subtitle": "標準化されたJSON、ひとつのAPI Key、取得した結果件数ごとに課金。プラットフォームごとのOAuthやレート制限は不要 — 数分でソーシャルデータをプロダクトに統合できます。",
+      "ctaPrimary": "はじめる",
+      "ctaSecondary": "料金を見る",
+      "priceHint": "X $0.12 / 1,000件 · Reddit投稿 $0.36 / 1,000件 · サインアップで60,000クレジット無料"
+    },
+    "dataSources": {
+      "title": "初回リリースの2つのデータソース",
+      "subtitle": "認証、エラーコード、ページネーションプロトコルを統一。",
+      "endpointsLabel": "3エンドポイント",
+      "xTitle": "X (Twitter)",
+      "xItems": [
+        "ツイート検索（高度な検索演算子 + cursorページネーション）",
+        "ユーザーの公開プロフィール",
+        "単一ツイートとエンゲージメント指標"
+      ],
+      "redditTitle": "Reddit",
+      "redditItems": [
+        "サブレディットまたはサイト全体の投稿検索",
+        "サブレディットの投稿一覧",
+        "投稿のコメント（ツリーをフラット化）"
+      ]
+    },
+    "valueProps": {
+      "title": "Unified APIを選ぶ理由",
+      "title1": "統一された認証",
+      "desc1": "ひとつのBearer tokenですべてのエンドポイントにアクセス可能 — プラットフォームごとに別々のOAuth認証情報を申請する必要はありません。",
+      "title2": "標準化されたレスポンス",
+      "desc2": "フィールド名、エラーコード、ページネーションプロトコルが完全に一貫 — パース処理を書き直すことなくデータソースを切り替えられます。",
+      "title3": "従量課金",
+      "desc3": "使った分だけ支払い、自動的にプランでカバー。超過分は透明に表示され、黙って課金されることはありません。"
+    },
+    "bottomCta": {
+      "title": "数分でソーシャルデータを統合",
+      "subtitle": "サインアップしてAPI Keyを取得し、Freeプランから始めましょう。",
+      "ctaPrimary": "無料でサインアップ",
+      "ctaSecondary": "料金を見る"
+    },
+    "demo": {
+      "windowLabel": "api.unified.api · 試してみる",
+      "sourceX": "X",
+      "sourceReddit": "Reddit",
+      "placeholderX": "例: I wish there was app lang:en",
+      "placeholderReddit": "例: side project ideas",
+      "tryButton": "試す",
+      "loadingButton": "リクエスト中",
+      "resultsHeader": "サンプルレスポンス · {source} · {count}件",
+      "emptyTitle": "データソースを選んで「試す」を押すと、サンプルレスポンスが表示されます",
+      "emptySubtitle": "サインアップ不要"
+    }
+  },
+  "pricing": {
+    "header": {
+      "badge": "チャージ + 月額プラン · 取得した結果件数ごとに課金、競合とのベンチマーク比較済み",
+      "title": "従量課金",
+      "subtitle": "取得した結果件数で課金。主要な競合が提示する料金体系と一貫しています。クレジットを一度チャージ（有効期限なし）するか、月額プランをお選びください。付与枠を使い切ると、有料プランが従量課金で自動適用され、サービスは止まりません。Xは$0.12 / 1,000件から · Redditの投稿・コメントはともに$0.36 / 1,000件。",
+      "ctaButton": "支払いページへ →",
+      "formulaLabel1": "基本換算",
+      "formulaValue1": "$1 = 100,000クレジット",
+      "formulaLabel2": "X · 1件",
+      "formulaValue2": "12クレジット",
+      "formulaLabel3": "X · 1,000件",
+      "formulaValue3": "12,000クレジット = $0.12",
+      "bonusNote": "より大きなチャージにはボーナスクレジットが付与されます。最終的な付与数は支払いページのカードに表示されます。"
+    },
+    "rates": {
+      "title": "従量課金の単価",
+      "subtitle": "リクエスト数ではなく、取得した結果件数で課金されます。各結果がいくらクレジットを消費するかを確認し、ご購入のプランに応じてドル換算してください。",
+      "perKLabel": "/ 1,000件",
+      "marketRef": "市場参考値: 同等のXデータは約$0.18–0.20 / 1,000件 · サードパーティのRedditスクレイピングは約$0.70–3.40 / 1,000件。",
+      "cards": [
+        {
+          "source": "X",
+          "label": "X ツイート / ユーザー",
+          "pricePerK": "$0.12 / 1,000件",
+          "creditsPerItem": "12クレジット / 件",
+          "note": "検索、プロフィール、単一ツイートは同一価格"
+        },
+        {
+          "source": "Reddit",
+          "label": "Reddit 投稿",
+          "pricePerK": "$0.36 / 1,000件",
+          "creditsPerItem": "36クレジット / 件",
+          "note": "サブレディット一覧と検索は同一価格"
+        },
+        {
+          "source": "Reddit",
+          "label": "Reddit コメント",
+          "pricePerK": "$0.36 / 1,000件",
+          "creditsPerItem": "36クレジット / 件",
+          "note": "コメントは投稿と同一価格"
+        }
+      ]
+    },
+    "costsTable": {
+      "title": "クレジットの計算方法",
+      "subtitle": "取得した結果1件ごとに固定のクレジットを消費します。クレジットは $1 = 100,000クレジットで換算されます。",
+      "headers": [
+        "サービス",
+        "クレジット",
+        "課金単位"
+      ],
+      "rows": [
+        {
+          "service": "Xツイート検索",
+          "credits": "12",
+          "unit": "ツイート1件",
+          "source": "X"
+        },
+        {
+          "service": "Xユーザープロフィール",
+          "credits": "12",
+          "unit": "プロフィール1件",
+          "source": "X"
+        },
+        {
+          "service": "X単一ツイート",
+          "credits": "12",
+          "unit": "ツイート1件",
+          "source": "X"
+        },
+        {
+          "service": "Reddit投稿検索",
+          "credits": "36",
+          "unit": "投稿1件",
+          "source": "Reddit"
+        },
+        {
+          "service": "Redditサブレディット投稿",
+          "credits": "36",
+          "unit": "投稿1件",
+          "source": "Reddit"
+        },
+        {
+          "service": "Redditコメント",
+          "credits": "36",
+          "unit": "コメント1件",
+          "source": "Reddit"
+        }
+      ]
+    },
+    "example": {
+      "title": "実際の課金例",
+      "intro": "APIリクエスト数ではなく、APIが返した結果件数で課金されます。",
+      "examples": [
+        "X検索が4件のツイートを返した場合、48クレジットを差し引きます（4 × 12）。",
+        "X検索が2件のツイートを返した場合、24クレジットを差し引きます（2 × 12）。",
+        "X検索が0件または1件のツイートを返した場合、12クレジットを差し引きます。",
+        "Reddit検索が200件の投稿を返した場合、7,200クレジットを差し引きます（200 × 36）。",
+        "Redditコメント呼び出しが1,000件のコメントを返した場合、36,000クレジットを差し引きます（1,000 × 36）。"
+      ],
+      "rateNote": "1 USD = 100,000 クレジット"
+    },
+    "faqTitle": "よくある質問",
+    "faq": [
+      {
+        "q": "リクエストごと、それとも取得した結果件数ごとに課金されますか？",
+        "a": "取得した結果件数ごとに課金されます。例えば、X検索で20件の結果が返った場合、20 × 12 = 240クレジット（$0.0024）を消費します。「1リクエスト」一律の課金ではありません。"
+      },
+      {
+        "q": "競合と比べて料金はどうですか？",
+        "a": "Xデータは$0.12 / 1,000件で、同等サービスの$0.18–0.20 / 1,000件より安価。Redditは$0.36 / 1,000件で、多くのサードパーティスクレイパーの$0.70–3.40 / 1,000件より安価です。"
+      },
+      {
+        "q": "購入したチャージクレジットは期限切れになりますか？",
+        "a": "チャージしたクレジットは期限切れにならず、いつでも利用可能です。サブスクリプションに含まれる月の付与枠は当月有効で、翌月に再付与されます。"
+      },
+      {
+        "q": "RedditはなぜXより高額なのですか？",
+        "a": "両者の背後にある取得コストが異なるためです。Xデータはソースが多く、サードパーティのスクレイピングで約$0.05–0.20 / 1,000件。一方Redditデータは入手しにくく、スクレイピングで約$0.70–3.40 / 1,000件と、Xの約5〜10倍です。"
+      }
+    ],
+    "cta": {
+      "title": "準備はできましたか？支払いページでプランをお選びください",
+      "subtitle": "チャージ（$10から、期限なし）と月額プラン — すべてのプランとボーナスの詳細は支払いページにあります。",
+      "button": "支払いページへ →"
+    }
+  },
+  "payment": {
+    "header": {
+      "badge": "チャージ + 月額プラン · 取得した結果件数ごとに課金",
+      "title": "プランをお選びください",
+      "subtitle": "クレジットを一度チャージ（期限なし）するか、月額プラン（月間付与枠）をお選びください。価格はすべてリクエスト数ではなく、取得した結果件数で換算されます。",
+      "formulaLabel1": "基本換算",
+      "formulaValue1": "$1 = 100,000クレジット",
+      "formulaLabel2": "X · 1件",
+      "formulaValue2": "12クレジット",
+      "formulaLabel3": "X · 1,000件",
+      "formulaValue3": "12,000クレジット = $0.12",
+      "bonusNote": "より大きなチャージにはボーナスクレジットが付与されます。最終的な付与数はカードに表示されます。単価の詳細とFAQは以下をご参照ください： ",
+      "bonusNoteLink": "料金"
+    },
+    "buy": {
+      "title": "購入",
+      "subtitle": "いつでも使えるクレジットをチャージ（期限なし）、または月額プランをお選びください。基本単価は一律$10 / 100万クレジット — 多く買うほどボーナスが増えます。",
+      "cardLabels": {
+        "amount": "数量",
+        "bonus": "ボーナス",
+        "total": "合計"
+      },
+      "purchase": "購入"
+    }
+  },
+  "docs": {
+    "title": "APIドキュメント",
+    "subtitle": "Unified API v1 · 初回リリースはXとRedditをカバー。すべてのエンドポイントが共通の認証・エラープロトコルを共有します。",
+    "nav": {
+      "auth": "認証",
+      "x": "X",
+      "reddit": "Reddit",
+      "errors": "エラーコード"
+    },
+    "sections": {
+      "auth": {
+        "title": "認証",
+        "desc": "すべてのリクエストに、ヘッダーへAPI Keyを含める必要があります：",
+        "sampleLabel": "リクエスト例：",
+        "consoleHint": "ダッシュボードでご自身のキーを生成できます · ",
+        "consoleLink": "ダッシュボードへ"
+      },
+      "x": {
+        "title": "Xエンドポイント",
+        "subtitle": "公開ツイート検索、ユーザープロフィール、単一ツイート。",
+        "sampleLabel": "レスポンス例"
+      },
+      "reddit": {
+        "title": "Redditエンドポイント",
+        "subtitle": "サブレディット / サイト全体の検索、投稿一覧、コメント。",
+        "sampleLabel": "レスポンス例"
+      },
+      "errors": {
+        "title": "エラーコード",
+        "desc": "統一されたエラーレスポンス形式："
+      }
+    },
+    "endpointsTable": {
+      "headers": [
+        "メソッド",
+        "パス",
+        "説明",
+        "パラメータ"
+      ]
+    },
+    "errorsTable": {
+      "headers": [
+        "ステータス",
+        "code",
+        "説明"
+      ]
+    },
+    "endpoints": {
+      "x": [
+        {
+          "method": "POST",
+          "path": "/v1/x/search",
+          "description": "高度な検索演算子とcursorページネーションを使って、公開Xツイートを検索します。",
+          "params": "query (必須), searchType, cursor"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/x/users/:id",
+          "description": "ユーザーIDで公開プロフィールを取得します（名前、フォロワー、bio）。",
+          "params": "id (path, 必須)"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/x/tweets/:id",
+          "description": "ツイートIDで単一ツイートとエンゲージメント指標を取得します。",
+          "params": "id (path, 必須)"
+        }
+      ],
+      "reddit": [
+        {
+          "method": "GET",
+          "path": "/v1/reddit/search",
+          "description": "サブレディット内、またはサイト全体で投稿を検索します。",
+          "params": "q (必須), subreddit, sort, limit"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/reddit/subreddits/:name/posts",
+          "description": "サブレディットの投稿一覧を、ソートと期間のオプション付きで取得します。",
+          "params": "name (path, 必須), sort, time, limit"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/reddit/posts/:id/comments",
+          "description": "投稿のコメント一覧を取得します（ツリーをフラット化）。",
+          "params": "id (path, 必須), limit"
+        }
+      ]
+    },
+    "errors": [
+      {
+        "status": 400,
+        "code": "invalid_params",
+        "description": "リクエストパラメータが不足しているか、形式が不正です。"
+      },
+      {
+        "status": 401,
+        "code": "unauthorized",
+        "description": "API Keyが提供されていないか、無効です。"
+      },
+      {
+        "status": 404,
+        "code": "not_found",
+        "description": "要求されたリソース（ユーザー、ツイート、投稿）は存在しません。"
+      },
+      {
+        "status": 429,
+        "code": "rate_limited",
+        "description": "プランのレート制限またはクォータを超過しました。後で再試行するかアップグレードしてください。"
+      }
+    ]
+  },
+  "dashboard": {
+    "welcome": {
+      "greeting": "おかえりなさい",
+      "subtitle": "{email} · 現在のプラン {plan}",
+      "planChip": "Pro"
+    },
+    "apiKeys": {
+      "title": "API Keys",
+      "subtitle": "すべてのエンドポイントへのアクセスに使用するBearer tokenです。",
+      "action": "新しいキーを作成",
+      "columns": [
+        "名前",
+        "キー",
+        "作成日",
+        "アクション"
+      ],
+      "rotate": "ローテート",
+      "createPrompt": "このキーに名前を付ける",
+      "createdTitle": "APIキーが作成されました",
+      "createdWarning": "今すぐこのキーをコピーしてください — 再度表示されません。",
+      "copy": "コピー",
+      "copied": "コピー済み",
+      "close": "閉じる",
+      "empty": "APIキーがありません。作成して始めましょう。",
+      "revokeConfirm": "このAPIキーを無効化しますか？この操作は元に戻せません。"
+    },
+    "usage": {
+      "title": "使用量",
+      "subtitle": "今月使用したクレジット。超過分はX $0.12 / 1,000件などの単価で従量課金されます。",
+      "action": "アップグレード / チャージ",
+      "progressLabel": "付与枠の使用量",
+      "stats": [
+        {
+          "label": "今月使用したクレジット",
+          "value": "1,500,000"
+        },
+        {
+          "label": "プランに含まれるクレジット",
+          "value": "3,600,000"
+        },
+        {
+          "label": "残りのクレジット",
+          "value": "2,100,000"
+        }
+      ],
+      "usedThisMonth": "今月使用したクレジット",
+      "includedInPlan": "プラン含クレジット",
+      "remaining": "残りクレジット"
+    },
+    "logs": {
+      "title": "直近の呼び出し",
+      "subtitle": "直近5件のリクエストのエンドポイント、ステータスコード、レイテンシ。",
+      "action": "すべてのログを見る",
+      "columns": [
+        "時刻",
+        "エンドポイント",
+        "ステータス",
+        "レイテンシ"
+      ],
+      "latencyUnit": "ms",
+      "empty": "API呼び出し履歴がありません。"
+    },
+    "nav": {
+      "brand": "Unified API",
+      "dashboard": "ダッシュボード",
+      "docs": "ドキュメント",
+      "pricing": "料金",
+      "planChip": "Pro · デモ"
+    }
+  },
+  "billing": {
+    "title": "請求",
+    "currentPlanLabel": "現在のプラン：",
+    "backToDashboard": "ダッシュボードに戻る",
+    "freeCard": {
+      "currentOnPlan": "このプランをご利用中です。",
+      "currentIsPro": "現在のプランはProです。"
+    },
+    "proCard": {
+      "manageStripe": "Proをご利用中です。サブスクリプションの管理はStripeダッシュボードで行えます。"
+    },
+    "manageStripe": "サブスクリプションの管理はStripeダッシュボードで行えます。"
+  },
+  "login": {
+    "title": "Unified APIにサインイン",
+    "subtitle": "続行するにはプロバイダをお選びください。",
+    "github": "GitHubでサインイン",
+    "google": "Googleでサインイン"
+  },
+  "plans": {
+    "free": {
+      "name": "Free",
+      "priceLabel": "$0",
+      "priceUnit": "/月",
+      "blurb": "トライアルや低トラフィックのデモ向け — クレジットカード不要。",
+      "includedCredits": "60,000クレジット",
+      "overagePerMillionCredits": "—",
+      "concurrency": "同時リクエスト1",
+      "sla": "SLAなし",
+      "overagePolicy": "付与枠を使い切ると一時停止",
+      "features": [
+        "60,000クレジット / 月（≈ X 5,000件 または Reddit投稿 1,600件）",
+        "同時リクエスト1",
+        "コミュニティサポート",
+        "付与枠を使い切ると一時停止 — 課金なし"
+      ],
+      "highlighted": false,
+      "cta": "無料で始める"
+    },
+    "pro": {
+      "name": "Pro",
+      "priceLabel": "$29",
+      "priceUnit": "/月",
+      "blurb": "小規模〜中規模チーム向けのメインプラン。超過分は従量課金。",
+      "includedCredits": "3,600,000クレジット",
+      "overagePerMillionCredits": "$10",
+      "concurrency": "同時リクエスト5",
+      "sla": "99% SLA",
+      "overagePolicy": "超過分は従量単価で自動課金",
+      "features": [
+        "3.6Mクレジット / 月（≈ X 300,000件）",
+        "超過利用: X $0.12 / 1,000件 · Reddit $0.36 / 1,000件",
+        "同時リクエスト5",
+        "99% SLA · 優先キュー",
+        "メールサポート"
+      ],
+      "highlighted": true,
+      "cta": "Proを選択"
+    },
+    "scale": {
+      "name": "Scale",
+      "priceLabel": "$99",
+      "priceUnit": "/月",
+      "blurb": "高頻度の呼び出し向け、超過分の従量単価がさらに低価格。",
+      "includedCredits": "18,000,000クレジット",
+      "overagePerMillionCredits": "$8",
+      "concurrency": "同時リクエスト25",
+      "sla": "99.9% SLA",
+      "overagePolicy": "超過分は従量単価で自動課金",
+      "features": [
+        "18Mクレジット / 月（≈ X 1,500,000件）",
+        "超過利用: X $0.096 / 1,000件 · Reddit $0.288 / 1,000件",
+        "同時リクエスト25",
+        "99.9% SLA · 専用キャパシティ",
+        "チケットベースのSLAサポート"
+      ],
+      "highlighted": false,
+      "cta": "Scaleを選択"
+    }
+  },
+  "demo": {
+    "userEmail": "demo@unified.api",
+    "usageLabels": {
+      "usedThisMonth": "今月使用したクレジット",
+      "includedInPlan": "プランに含まれるクレジット",
+      "remaining": "残りのクレジット"
+    },
+    "relativeTime": {
+      "hours": {
+        "2": "2時間前",
+        "5": "5時間前",
+        "8": "8時間前",
+        "14": "14時間前"
+      },
+      "days": {
+        "1": "1日前",
+        "2": "2日前"
+      }
+    }
+  }
+}

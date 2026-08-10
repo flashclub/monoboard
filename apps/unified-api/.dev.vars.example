@@ -1,0 +1,19 @@
+# Cloudflare Workers runtime does not read .env files at runtime.
+# wrangler dev / opennextjs-cloudflare preview reads .dev.vars instead.
+# Values are accessed via getCloudflareContext().env at runtime.
+
+AUTH_SECRET=
+AUTH_TRUST_HOST=true
+GITHUB_CLIENT_ID=
+GITHUB_CLIENT_SECRET=
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+STRIPE_SECRET_KEY=
+STRIPE_WEBHOOK_SECRET=
+NEXT_PUBLIC_STRIPE_PRO_PRICE_ID=
+
+# Upstream data source credentials
+# scraper.tech API key for X/Twitter data (https://api.scraper.tech)
+SCRAPER_X_API_KEY=
+# Reddit Worker base URL (defaults to https://reddit.laughingliangcl.workers.dev)
+REDDIT_WORKER_BASE_URL=https://reddit.laughingliangcl.workers.dev

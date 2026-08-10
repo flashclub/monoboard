@@ -1,0 +1,4 @@
+interface:
+  display_name: "Use OpenRouter API"
+  short_description: "Integrate OpenRouter models safely and reliably"
+  default_prompt: "Use $use-openrouter-api to implement this OpenRouter model integration."

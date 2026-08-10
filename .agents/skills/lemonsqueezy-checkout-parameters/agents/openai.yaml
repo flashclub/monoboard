@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lemon Squeezy Checkout Parameters"
+  short_description: "Build and verify Lemon Squeezy checkout parameters"
+  default_prompt: "Use $lemonsqueezy-checkout-parameters to build and verify this Lemon Squeezy checkout flow."

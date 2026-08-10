@@ -1,0 +1,4 @@
+interface:
+  display_name: "Use fal Model APIs"
+  short_description: "Integrate fal media models safely and reliably"
+  default_prompt: "Use $use-fal-model-apis to implement this fal Model API workflow."

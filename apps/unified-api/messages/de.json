@@ -1,0 +1,528 @@
+{
+  "metadata": {
+    "title": "Unified API — Einheitliche Daten-API für X und Reddit",
+    "description": "Ein API-Key für einheitlichen Zugriff auf öffentliche X- und Reddit-Daten. Standardisierte JSON-Antworten, nutzungsbasierte Abrechnung."
+  },
+  "header": {
+    "brand": "Unified API",
+    "brandAriaLabel": "Unified API Startseite",
+    "docs": "Doku",
+    "pricing": "Preise",
+    "dashboard": "Dashboard",
+    "login": "Anmelden",
+    "languageLabel": "Sprache"
+  },
+  "footer": {
+    "brand": "Unified API",
+    "tagline": "Ein API-Key für einheitlichen Zugriff auf öffentliche X- und Reddit-Daten. Standardisierte JSON-Antworten, nutzungsbasierte Abrechnung.",
+    "status": "Alle Systeme betriebsbereit",
+    "copyright": "© {year} Unified API",
+    "columns": {
+      "product": {
+        "title": "Produkt",
+        "overview": "Überblick",
+        "docs": "API-Doku",
+        "pricing": "Preise",
+        "dashboard": "Dashboard"
+      },
+      "sources": {
+        "title": "Datenquellen",
+        "x": "X / Twitter",
+        "reddit": "Reddit"
+      },
+      "resources": {
+        "title": "Ressourcen",
+        "auth": "Authentifizierung",
+        "errors": "Fehlercodes"
+      }
+    }
+  },
+  "landing": {
+    "hero": {
+      "badge": "Unified API · Erstrelease integriert X + Reddit",
+      "title": "Eine API, einheitlicher Zugriff auf öffentliche X- und Reddit-Daten",
+      "subtitle": "Standardisiertes JSON, ein einziger API-Key, Abrechnung pro zurückgegebenem Ergebnis. Sparen Sie sich plattformspezifische OAuth-Setups und Rate-Limits — integrieren Sie Social-Daten in wenigen Minuten in Ihr Produkt.",
+      "ctaPrimary": "Loslegen",
+      "ctaSecondary": "Preise ansehen",
+      "priceHint": "X 0,12 $ / 1.000 Ergebnisse · Reddit-Posts 0,36 $ / 1.000 Ergebnisse · 60.000 Credits kostenlos bei Registrierung"
+    },
+    "dataSources": {
+      "title": "Zwei Datenquellen im Erstrelease",
+      "subtitle": "Einheitliche Authentifizierung, einheitliche Fehlercodes, einheitliches Paginierungsprotokoll.",
+      "endpointsLabel": "3 Endpunkte",
+      "xTitle": "X (Twitter)",
+      "xItems": [
+        "Tweet-Suche (erweiterte Operatoren + Cursor-Paginierung)",
+        "Öffentliche Nutzerprofile",
+        "Einzelne Tweets mit Engagement-Metriken"
+      ],
+      "redditTitle": "Reddit",
+      "redditItems": [
+        "Postsuche in Subreddits oder seitenweit",
+        "Subreddit-Post-Listings",
+        "Post-Kommentare (als flacher Baum)"
+      ]
+    },
+    "valueProps": {
+      "title": "Warum die Unified API wählen",
+      "title1": "Einmalige Authentifizierung",
+      "desc1": "Ein Bearer-Token erreicht jeden Endpunkt — keine separaten OAuth-Credentials pro Plattform nötig.",
+      "title2": "Standardisierte Antworten",
+      "desc2": "Feldnamen, Fehlercodes und Paginierungsprotokolle sind vollständig konsistent — wechseln Sie die Quelle, ohne Parsing-Logik umzuschreiben.",
+      "title3": "Nutzungsbasierte Abrechnung",
+      "desc3": "Bezahlen Sie nur, was Sie nutzen, automatisch über Ihren Plan abgedeckt; Mehrnutzung wird transparent ausgewiesen, nie versteckt berechnet."
+    },
+    "bottomCta": {
+      "title": "Social-Daten in Minuten integrieren",
+      "subtitle": "Registrieren Sie sich, um einen API-Key zu erhalten und im Free-Tier zu starten.",
+      "ctaPrimary": "Kostenlos registrieren",
+      "ctaSecondary": "Preise ansehen"
+    },
+    "demo": {
+      "windowLabel": "api.unified.api · ausprobieren",
+      "sourceX": "X",
+      "sourceReddit": "Reddit",
+      "placeholderX": "z. B. I wish there was app lang:en",
+      "placeholderReddit": "z. B. side project ideas",
+      "tryButton": "Ausprobieren",
+      "loadingButton": "Anfrage läuft",
+      "resultsHeader": "Beispielantwort · {source} · {count} Ergebnisse",
+      "emptyTitle": "Wählen Sie eine Quelle und klicken Sie auf \"Ausprobieren\", um eine Beispielantwort zu sehen",
+      "emptySubtitle": "Keine Registrierung nötig"
+    }
+  },
+  "pricing": {
+    "header": {
+      "badge": "Aufladung + monatliche Pläne · Abrechnung pro zurückgegebenem Ergebnis, im Vergleich zu Wettbewerbern benchmarked",
+      "title": "Nutzungsbasierte Abrechnung",
+      "subtitle": "Abrechnung nach Anzahl der zurückgegebenen Ergebnisse, konsistent mit der Preisangabe gängiger Wettbewerber. Laden Sie Credits einmalig auf (sie verfallen nie) oder wählen Sie einen monatlichen Plan; wenn Ihr Kontingent aufgebraucht ist, wird die Mehrnutzung im kostenpflichtigen Tier automatisch abgerechnet, damit der Service nie stoppt. X ab 0,12 $ / 1.000 Ergebnisse · Reddit-Posts und -Kommentare je 0,36 $ / 1.000 Ergebnisse.",
+      "ctaButton": "Zur Zahlung →",
+      "formulaLabel1": "Basisumrechnung",
+      "formulaValue1": "1 $ = 100.000 Credits",
+      "formulaLabel2": "X · 1 Ergebnis",
+      "formulaValue2": "12 Credits",
+      "formulaLabel3": "X · 1.000 Ergebnisse",
+      "formulaValue3": "12.000 Credits = 0,12 $",
+      "bonusNote": "Größere Aufladungen gewähren Bonus-Credits; die endgültig gelieferte Menge wird auf den Karten der Zahlungsseite angezeigt."
+    },
+    "rates": {
+      "title": "Nutzungsbasierte Einzelpreise",
+      "subtitle": "Abrechnung pro zurückgegebenem Ergebnis, nicht pro Anfrage. Prüfen Sie, wie viele Credits jedes Ergebnis kostet, und rechnen Sie dann auf Dollar zu Ihrem gekauften Tier um.",
+      "perKLabel": "/ 1.000 Ergebnisse",
+      "marketRef": "Marktreferenz: vergleichbare X-Daten liegen bei ~0,18–0,20 $ / 1.000 Ergebnisse · Drittanbieter-Reddit-Scraping liegt bei ~0,70–3,40 $ / 1.000 Ergebnisse.",
+      "cards": [
+        {
+          "source": "X",
+          "label": "X-Tweets / -Nutzer",
+          "pricePerK": "0,12 $ / 1.000 Ergebnisse",
+          "creditsPerItem": "12 Credits / Ergebnis",
+          "note": "Suche, Profile und einzelne Tweets zum selben Preis"
+        },
+        {
+          "source": "Reddit",
+          "label": "Reddit-Posts",
+          "pricePerK": "0,36 $ / 1.000 Ergebnisse",
+          "creditsPerItem": "36 Credits / Ergebnis",
+          "note": "Subreddit-Listings und Suche zum selben Preis"
+        },
+        {
+          "source": "Reddit",
+          "label": "Reddit-Kommentare",
+          "pricePerK": "0,36 $ / 1.000 Ergebnisse",
+          "creditsPerItem": "36 Credits / Ergebnis",
+          "note": "Kommentare zum selben Preis wie Posts"
+        }
+      ]
+    },
+    "costsTable": {
+      "title": "Wie Credits funktionieren",
+      "subtitle": "Jedes zurückgegebene Ergebnis verbraucht eine feste Anzahl Credits. Credits werden zu 1 $ = 100.000 Credits umgerechnet.",
+      "headers": [
+        "Service",
+        "Credits",
+        "Abrechnungseinheit"
+      ],
+      "rows": [
+        {
+          "service": "X-Tweet-Suche",
+          "credits": "12",
+          "unit": "Pro Tweet",
+          "source": "X"
+        },
+        {
+          "service": "X-Nutzerprofil",
+          "credits": "12",
+          "unit": "Pro Profil",
+          "source": "X"
+        },
+        {
+          "service": "X-Einzel-Tweet",
+          "credits": "12",
+          "unit": "Pro Tweet",
+          "source": "X"
+        },
+        {
+          "service": "Reddit-Post-Suche",
+          "credits": "36",
+          "unit": "Pro Post",
+          "source": "Reddit"
+        },
+        {
+          "service": "Reddit-Subreddit-Posts",
+          "credits": "36",
+          "unit": "Pro Post",
+          "source": "Reddit"
+        },
+        {
+          "service": "Reddit-Kommentare",
+          "credits": "36",
+          "unit": "Pro Kommentar",
+          "source": "Reddit"
+        }
+      ]
+    },
+    "example": {
+      "title": "Abrechnung in der Praxis",
+      "intro": "Die Abrechnung erfolgt nach der Anzahl der Ergebnisse, die ein API-Aufruf zurückgibt — nicht nach der Anzahl der Anfragen.",
+      "examples": [
+        "Wenn eine X-Suche 4 Tweets zurückgibt, werden 48 Credits abgezogen (4 × 12).",
+        "Wenn eine X-Suche 2 Tweets zurückgibt, werden 24 Credits abgezogen (2 × 12).",
+        "Wenn eine X-Suche 0 oder 1 Tweet zurückgibt, werden 12 Credits abgezogen.",
+        "Wenn eine Reddit-Suche 200 Posts zurückgibt, werden 7.200 Credits abgezogen (200 × 36).",
+        "Wenn ein Reddit-Kommentar-Aufruf 1.000 Kommentare zurückgibt, werden 36.000 Credits abgezogen (1.000 × 36)."
+      ],
+      "rateNote": "1 USD = 100.000 Credits"
+    },
+    "faqTitle": "FAQ",
+    "faq": [
+      {
+        "q": "Wird pro Anfrage oder pro zurückgegebenem Ergebnis abgerechnet?",
+        "a": "Abrechnung pro zurückgegebenem Ergebnis. Eine X-Suche mit 20 Ergebnissen verbraucht beispielsweise 20 × 12 = 240 Credits bzw. 0,0024 $ — keine pauschale \"1 Anfrage\"-Gebühr."
+      },
+      {
+        "q": "Wie vergleichen sich die Preise mit Wettbewerbern?",
+        "a": "X-Daten bei 0,12 $ / 1.000 Ergebnisse unterbieten ähnliche Dienste bei 0,18–0,20 $ / 1.000; Reddit bei 0,36 $ / 1.000 unterbietet die meisten Drittanbieter-Scraper bei 0,70–3,40 $ / 1.000."
+      },
+      {
+        "q": "Verfallen gekaufte Auflade-Credits?",
+        "a": "Aufgeladene Credits verfallen nie und bleiben stets verfügbar; das in einem Abonnement enthaltene monatliche Kontingent ist im laufenden Monat gültig und wird im nächsten neu gewährt."
+      },
+      {
+        "q": "Warum ist Reddit teurer als X?",
+        "a": "Beide haben unterschiedliche zugrunde liegende Bezugskosten: X-Daten haben viele Quellen mit Drittanbieter-Scraping bei ca. 0,05–0,20 $ / 1.000; Reddit-Daten sind knapper, mit Scraping bei ca. 0,70–3,40 $ / 1.000 — etwa 5–10x so viel wie X."
+      }
+    ],
+    "cta": {
+      "title": "Bereit? Wählen Sie einen Plan auf der Zahlungsseite",
+      "subtitle": "Aufladungen (ab 10 $, verfallen nie) und monatliche Pläne — alle Tiers und Bonus-Details finden Sie auf der Zahlungsseite.",
+      "button": "Zur Zahlung →"
+    }
+  },
+  "payment": {
+    "header": {
+      "badge": "Aufladung + monatliche Pläne · Abrechnung pro zurückgegebenem Ergebnis",
+      "title": "Wählen Sie Ihren Plan",
+      "subtitle": "Laden Sie Credits einmalig auf (sie verfallen nie) oder wählen Sie einen monatlichen Plan (monatliches Kontingent). Alle Preise werden nach zurückgegebenen Ergebnissen umgerechnet, nicht nach Anfragezahl.",
+      "formulaLabel1": "Basisumrechnung",
+      "formulaValue1": "1 $ = 100.000 Credits",
+      "formulaLabel2": "X · 1 Ergebnis",
+      "formulaValue2": "12 Credits",
+      "formulaLabel3": "X · 1.000 Ergebnisse",
+      "formulaValue3": "12.000 Credits = 0,12 $",
+      "bonusNote": "Größere Aufladungen gewähren Bonus-Credits; die endgültig gelieferte Menge wird auf der Karte angezeigt. Zu Einzelpreisen und FAQ siehe ",
+      "bonusNoteLink": "Preise"
+    },
+    "buy": {
+      "title": "Kaufen",
+      "subtitle": "Laden Sie Credits für die Nutzung jederzeit auf, ohne Verfall; oder wählen Sie einen monatlichen Plan. Der Basispreis ist ein flacher Satz von 10 $ / 1 Mio. Credits — mehr kaufen, mehr Bonus erhalten.",
+      "cardLabels": {
+        "amount": "Menge",
+        "bonus": "Bonus",
+        "total": "Gesamt"
+      },
+      "purchase": "Kaufen"
+    }
+  },
+  "docs": {
+    "title": "API-Dokumentation",
+    "subtitle": "Unified API v1 · Erstrelease deckt X und Reddit ab. Alle Endpunkte nutzen dasselbe Authentifizierungs- und Fehlerprotokoll.",
+    "nav": {
+      "auth": "Authentifizierung",
+      "x": "X",
+      "reddit": "Reddit",
+      "errors": "Fehlercodes"
+    },
+    "sections": {
+      "auth": {
+        "title": "Authentifizierung",
+        "desc": "Jede Anfrage muss den API-Key im Header enthalten:",
+        "sampleLabel": "Beispielanfrage:",
+        "consoleHint": "Erzeugen Sie Ihren eigenen Key im Dashboard · ",
+        "consoleLink": "Zum Dashboard"
+      },
+      "x": {
+        "title": "X-Endpunkte",
+        "subtitle": "Öffentliche Tweet-Suche, Nutzerprofile, einzelne Tweets.",
+        "sampleLabel": "Beispielantwort"
+      },
+      "reddit": {
+        "title": "Reddit-Endpunkte",
+        "subtitle": "Subreddit-/seitenweite Suche, Post-Listings, Kommentare.",
+        "sampleLabel": "Beispielantwort"
+      },
+      "errors": {
+        "title": "Fehlercodes",
+        "desc": "Einheitliches Fehlerantwortformat:"
+      }
+    },
+    "endpointsTable": {
+      "headers": [
+        "Methode",
+        "Pfad",
+        "Beschreibung",
+        "Parameter"
+      ]
+    },
+    "errorsTable": {
+      "headers": [
+        "Status",
+        "Code",
+        "Beschreibung"
+      ]
+    },
+    "endpoints": {
+      "x": [
+        {
+          "method": "POST",
+          "path": "/v1/x/search",
+          "description": "Öffentliche X-Tweets mit erweiterten Suchoperatoren und Cursor-Paginierung durchsuchen.",
+          "params": "query (erforderlich), searchType, cursor"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/x/users/:id",
+          "description": "Öffentliches Profil per Nutzer-ID abrufen (Name, Follower, Bio).",
+          "params": "id (Pfad, erforderlich)"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/x/tweets/:id",
+          "description": "Einzelnen Tweet inkl. Engagement-Metriken per Tweet-ID abrufen.",
+          "params": "id (Pfad, erforderlich)"
+        }
+      ],
+      "reddit": [
+        {
+          "method": "GET",
+          "path": "/v1/reddit/search",
+          "description": "Posts innerhalb eines Subreddits oder seitenweit durchsuchen.",
+          "params": "q (erforderlich), subreddit, sort, limit"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/reddit/subreddits/:name/posts",
+          "description": "Posts eines Subreddits auflisten, mit Sortier- und Zeitfensteroptionen.",
+          "params": "name (Pfad, erforderlich), sort, time, limit"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/reddit/posts/:id/comments",
+          "description": "Kommentarliste eines Posts abrufen (als flacher Baum).",
+          "params": "id (Pfad, erforderlich), limit"
+        }
+      ]
+    },
+    "errors": [
+      {
+        "status": 400,
+        "code": "invalid_params",
+        "description": "Fehender oder fehlerhafter Anfrageparameter."
+      },
+      {
+        "status": 401,
+        "code": "unauthorized",
+        "description": "Kein API-Key übermittelt oder der Key ist ungültig."
+      },
+      {
+        "status": 404,
+        "code": "not_found",
+        "description": "Die angeforderte Ressource (Nutzer, Tweet, Post) existiert nicht."
+      },
+      {
+        "status": 429,
+        "code": "rate_limited",
+        "description": "Plan-Rate-Limit oder Kontingent überschritten; später erneut versuchen oder Upgrade durchführen."
+      }
+    ]
+  },
+  "dashboard": {
+    "welcome": {
+      "greeting": "Willkommen zurück",
+      "subtitle": "{email} · Aktueller Plan {plan}",
+      "planChip": "Pro"
+    },
+    "apiKeys": {
+      "title": "API-Keys",
+      "subtitle": "Bearer-Token für den Zugriff auf jeden Endpunkt.",
+      "action": "Neuen Key erstellen",
+      "columns": [
+        "Name",
+        "Key",
+        "Erstellt",
+        "Aktionen"
+      ],
+      "rotate": "Rotieren",
+      "createPrompt": "Diesen Schlüssel benennen",
+      "createdTitle": "API-Schlüssel erstellt",
+      "createdWarning": "Kopieren Sie diesen Schlüssel jetzt — er wird nicht erneut angezeigt.",
+      "copy": "Kopieren",
+      "copied": "Kopiert",
+      "close": "Schließen",
+      "empty": "Noch keine API-Schlüssel. Erstellen Sie einen.",
+      "revokeConfirm": "Diesen API-Schlüssel widerrufen? Dies kann nicht rückgängig gemacht werden."
+    },
+    "usage": {
+      "title": "Nutzung",
+      "subtitle": "Diesen Monat verbrauchte Credits. Mehrnutzung wird automatisch zu Einzelpreisen wie X 0,12 $ / 1.000 Ergebnisse abgerechnet.",
+      "action": "Upgrade / Aufladen",
+      "progressLabel": "Kontingent verbraucht",
+      "stats": [
+        {
+          "label": "Diesen Monat verbrauchte Credits",
+          "value": "1.500.000"
+        },
+        {
+          "label": "Im Plan enthaltene Credits",
+          "value": "3.600.000"
+        },
+        {
+          "label": "Verbleibende Credits",
+          "value": "2.100.000"
+        }
+      ],
+      "usedThisMonth": "Diesen Monat verbraucht",
+      "includedInPlan": "Im Plan enthalten",
+      "remaining": "Verbleibend"
+    },
+    "logs": {
+      "title": "Letzte Aufrufe",
+      "subtitle": "Endpunkt, Statuscode und Latenz der letzten 5 Anfragen.",
+      "action": "Alle Logs ansehen",
+      "columns": [
+        "Zeit",
+        "Endpunkt",
+        "Status",
+        "Latenz"
+      ],
+      "latencyUnit": "ms",
+      "empty": "Noch keine API-Aufrufe."
+    },
+    "nav": {
+      "brand": "Unified API",
+      "dashboard": "Dashboard",
+      "docs": "Doku",
+      "pricing": "Preise",
+      "planChip": "Pro · Demo"
+    }
+  },
+  "billing": {
+    "title": "Abrechnung",
+    "currentPlanLabel": "Aktueller Plan:",
+    "backToDashboard": "Zurück zum Dashboard",
+    "freeCard": {
+      "currentOnPlan": "Sie befinden sich auf diesem Plan.",
+      "currentIsPro": "Ihr aktueller Plan ist Pro."
+    },
+    "proCard": {
+      "manageStripe": "Sie sind auf Pro. Verwalten Sie Ihr Abonnement im Stripe-Dashboard."
+    },
+    "manageStripe": "Verwalten Sie Ihr Abonnement im Stripe-Dashboard."
+  },
+  "login": {
+    "title": "Bei Unified API anmelden",
+    "subtitle": "Wählen Sie einen Anbieter, um fortzufahren.",
+    "github": "Mit GitHub anmelden",
+    "google": "Mit Google anmelden"
+  },
+  "plans": {
+    "free": {
+      "name": "Free",
+      "priceLabel": "0 $",
+      "priceUnit": "/Monat",
+      "blurb": "Testphasen und Demo mit wenig Traffic — keine Kreditkarte erforderlich.",
+      "includedCredits": "60.000 Credits",
+      "overagePerMillionCredits": "—",
+      "concurrency": "1 gleichzeitige Anfrage",
+      "sla": "Kein SLA",
+      "overagePolicy": "Pausiert, wenn das Kontingent aufgebraucht ist",
+      "features": [
+        "60.000 Credits / Monat (≈ 5.000 X-Ergebnisse oder 1.600 Reddit-Posts)",
+        "1 gleichzeitige Anfrage",
+        "Community-Support",
+        "Pausiert, wenn das Kontingent aufgebraucht ist — keine Kosten"
+      ],
+      "highlighted": false,
+      "cta": "Kostenlos starten"
+    },
+    "pro": {
+      "name": "Pro",
+      "priceLabel": "29 $",
+      "priceUnit": "/Monat",
+      "blurb": "Das Haupt-Tier für kleine und mittlere Teams; Mehrnutzung wird automatisch abgerechnet.",
+      "includedCredits": "3.600.000 Credits",
+      "overagePerMillionCredits": "10 $",
+      "concurrency": "5 gleichzeitige Anfragen",
+      "sla": "99 % SLA",
+      "overagePolicy": "Mehrnutzung wird automatisch zu Nutzungspreisen abgerechnet",
+      "features": [
+        "3,6 Mio. Credits / Monat (≈ 300.000 X-Ergebnisse)",
+        "Mehrnutzung: X 0,12 $ / 1.000 Ergebnisse · Reddit 0,36 $ / 1.000 Ergebnisse",
+        "5 gleichzeitige Anfragen",
+        "99 % SLA · Priority-Queue",
+        "E-Mail-Support"
+      ],
+      "highlighted": true,
+      "cta": "Pro wählen"
+    },
+    "scale": {
+      "name": "Scale",
+      "priceLabel": "99 $",
+      "priceUnit": "/Monat",
+      "blurb": "Anfragen mit hohem Volumen zu einem niedrigeren Einzelpreis für Mehrnutzung.",
+      "includedCredits": "18.000.000 Credits",
+      "overagePerMillionCredits": "8 $",
+      "concurrency": "25 gleichzeitige Anfragen",
+      "sla": "99,9 % SLA",
+      "overagePolicy": "Mehrnutzung wird automatisch zu Nutzungspreisen abgerechnet",
+      "features": [
+        "18 Mio. Credits / Monat (≈ 1,5 Mio. X-Ergebnisse)",
+        "Mehrnutzung: X 0,096 $ / 1.000 Ergebnisse · Reddit 0,288 $ / 1.000 Ergebnisse",
+        "25 gleichzeitige Anfragen",
+        "99,9 % SLA · dedizierte Kapazität",
+        "Ticketbasierter SLA-Support"
+      ],
+      "highlighted": false,
+      "cta": "Scale wählen"
+    }
+  },
+  "demo": {
+    "userEmail": "demo@unified.api",
+    "usageLabels": {
+      "usedThisMonth": "Diesen Monat verbrauchte Credits",
+      "includedInPlan": "Im Plan enthaltene Credits",
+      "remaining": "Verbleibende Credits"
+    },
+    "relativeTime": {
+      "hours": {
+        "2": "vor 2 Stunden",
+        "5": "vor 5 Stunden",
+        "8": "vor 8 Stunden",
+        "14": "vor 14 Stunden"
+      },
+      "days": {
+        "1": "vor 1 Tag",
+        "2": "vor 2 Tagen"
+      }
+    }
+  }
+}

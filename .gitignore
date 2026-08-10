@@ -1,7 +1,5 @@
 node_modules/
 dist/
-ui/dist/
-ui/node_modules/
 .monoboard/
 .env
 .env.*
@@ -15,6 +13,15 @@ coverage/
 .DS_Store
 .playwright-cli/
 output/
+apps/*
+!apps/README.md
+!apps/dashboard
+!apps/publivra
+!apps/semrush-backlink
+!apps/share-sphere
+!apps/audio-studio
+!apps/unified-api
+
 
 # Internal planning notes; keep public roadmap material in README or GitHub issues.
 plan.md
